@@ -5,7 +5,7 @@
 - `admin.html` — админка (вход по ключу, добавление/изменение/удаление позиций, фото, КБЖУ, QR)
 - `menu.json` — данные меню (фото теперь лежат отдельно, а не внутри файла)
 - `images/` — фото позиций
-- `talk-qr.png` — готовый QR на https://isalovm1991-beep.github.io/TALKcoffeplace/
+- `talk-qr.png` — готовый QR на https://jjunkiie.github.io/talk-site/
 
 ## Что было сломано и что исправлено
 1. Фото лежали внутри `menu.json` (около 3 МБ). GitHub API отдаёт содержимое только до 1 МБ, поэтому меню не загружалось. Теперь фото — отдельные файлы в `images/`, а `menu.json` весит пару КБ.
@@ -15,12 +15,12 @@
 5. Удаление позиции не удаляло её фото из репозитория. Теперь удаляет.
 
 ## Как выложить
-1. Загрузите всё содержимое папки в репозиторий `isalovm1991-beep/TALKcoffeplace` (ветка `main`) с заменой старых `index.html` и `menu.json`.
-2. Settings → Pages → Source: Deploy from a branch → `main` / `(root)`. Адрес сайта: https://isalovm1991-beep.github.io/TALKcoffeplace/
+1. Загрузите всё содержимое папки в репозиторий `jjunkiie/talk-site` (ветка `main`) с заменой старых `index.html` и `menu.json`.
+2. Settings → Pages → Source: Deploy from a branch → `main` / `(root)`. Адрес сайта: https://jjunkiie.github.io/talk-site/
 
 ## Ключ администратора (один раз)
 1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
-2. Repository access → Only select repositories → `TALKcoffeplace`.
+2. Repository access → Only select repositories → `talk-site`.
 3. Permissions → Repository permissions → **Contents: Read and write**.
 4. Скопируйте ключ (`github_pat_…`) и откройте `…/admin.html`. Старый ключ `ghp_…` тоже подойдёт.
 5. При первом входе на устройстве вставьте ключ и придумайте пароль (от 8 символов). Ключ сохранится на устройстве в зашифрованном виде, и дальше вход только по паролю.
