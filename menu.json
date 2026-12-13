@@ -46,21 +46,6 @@
       }
     },
     {
-      "id": 1797005420986,
-      "name": "Шницель",
-      "price": "560",
-      "category": "Фокачча",
-      "desc": "Куриный шницель, листья романо, маринованный огурец, соус цезарь",
-      "image": "images/1797005420986.jpg",
-      "portion": "",
-      "kbju": {
-        "kcal": null,
-        "protein": null,
-        "fat": null,
-        "carbs": null
-      }
-    },
-    {
       "id": 1797176500750,
       "name": "кола",
       "price": "332",
@@ -74,6 +59,21 @@
         "carbs": null
       },
       "image": ""
+    },
+    {
+      "id": 1797005420986,
+      "name": "Шницель",
+      "price": "560",
+      "category": "Фокачча",
+      "desc": "Куриный шницель, листья романо, маринованный огурец, соус цезарь",
+      "image": "images/1797005420986.jpg",
+      "portion": "",
+      "kbju": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbs": null
+      }
     }
   ]
 }
