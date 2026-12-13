@@ -46,21 +46,6 @@
       }
     },
     {
-      "id": 1797176500750,
-      "name": "кола",
-      "price": "332",
-      "category": "напитки",
-      "portion": "",
-      "desc": "",
-      "kbju": {
-        "kcal": null,
-        "protein": null,
-        "fat": null,
-        "carbs": null
-      },
-      "image": "images/1797176500750-1797176544699.jpg"
-    },
-    {
       "id": 1797005420986,
       "name": "Шницель",
       "price": "560",
