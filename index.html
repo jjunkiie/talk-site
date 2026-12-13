@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TALK · Coffee place</title>
+<meta name="description" content="Меню кофейни TALK" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+    background: radial-gradient(ellipse at 30% 20%, #f7f2ec, #e8e0d8 70%, #ddd5cc);
+    background-attachment: fixed;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #3d3a37;
+  }
+  .container { max-width: 1000px; width: 100%; }
+
+  .header {
+    text-align: center;
+    padding: 20px 0 25px;
+    border-bottom: 1px solid rgba(150,140,130,.25);
+    margin-bottom: 30px;
+  }
+  .logo {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 4.2rem;
+    font-weight: 300;
+    letter-spacing: 14px;
+    padding-left: 14px; /* компенсирует letter-spacing, чтобы логотип был по центру */
+    color: #8a8078;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    line-height: 1;
+    user-select: none;
+    display: inline-block;
+    padding-top: 10px; padding-bottom: 10px;
+  }
+  .logo-sub {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: .75rem;
+    letter-spacing: 8px;
+    color: #b5aba0;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .categories {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px 28px;
+    margin-bottom: 28px; padding-bottom: 14px;
+    border-bottom: 1px solid rgba(150,140,130,.2);
+  }
+  .category-tag {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: .75rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #b5aba0; cursor: pointer; transition: .25s;
+    padding: 4px 0; border: 0; border-bottom: 2px solid transparent;
+    background: none; font-weight: 400;
+  }
+  .category-tag.active { color: #5a5048; border-bottom-color: #8a8078; font-weight: 500; }
+  .category-tag:hover { color: #6a6258; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 28px; margin-bottom: 40px;
+  }
+  .menu-item {
+    background: rgba(255,255,255,.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(255,255,255,.5);
+    box-shadow: 0 6px 30px rgba(138,128,120,.08);
+    transition: .35s ease;
+    cursor: pointer;
+    text-align: left;
+    font: inherit; color: inherit;
+    display: block; width: 100%;
+  }
+  .menu-item:hover, .menu-item:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 45px rgba(138,128,120,.13);
+    background: rgba(255,255,255,.85);
+    outline: none;
+  }
+  .menu-item img, .menu-item .no-img {
+    width: 100%; height: 190px; border-radius: 12px; margin-bottom: 12px;
+    background: #ede8e2; display: block;
+  }
+  .menu-item img { object-fit: cover; }
+  .menu-item .no-img {
+    display: flex; align-items: center; justify-content: center;
+    color: #c8c0b8; font-size: .7rem; letter-spacing: 2px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .menu-item h3 { font-size: 1.15rem; font-weight: 400; letter-spacing: .5px; }
+  .menu-item .price { font-size: 1.25rem; font-weight: 300; color: #8a8078; margin: 2px 0 4px; }
+  .menu-item .desc { color: #a89e93; font-size: .82rem; font-style: italic; }
+  .menu-item .kbju-line {
+    margin-top: 8px; font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: .68rem; letter-spacing: .5px; color: #9a9086;
+  }
+  .category-badge {
+    display: inline-block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: .55rem; letter-spacing: 2px; text-transform: uppercase;
+    color: #a89e93; background: rgba(200,192,184,.25);
+    padding: 2px 14px; border-radius: 20px; margin-top: 8px;
+  }
+
+  .state-msg {
+    grid-column: 1 / -1; text-align: center; color: #b5aba0; padding: 40px;
+    font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 2px;
+  }
+
+  /* Окно с подробностями */
+  .modal {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(40,35,30,.45); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    background: #faf7f3; border-radius: 22px; max-width: 460px; width: 100%;
+    max-height: 92vh; overflow-y: auto; position: relative;
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+  }
+  .modal-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 22px 22px 0 0; display: block; }
+  .modal-body { padding: 22px 26px 26px; }
+  .modal-body h2 { font-weight: 400; font-size: 1.4rem; }
+  .modal-body .price { font-size: 1.3rem; font-weight: 300; color: #8a8078; margin: 4px 0 10px; }
+  .modal-body .desc { font-size: .92rem; line-height: 1.5; color: #6a6258; }
+  .portion { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: .75rem; color: #a89e93; margin-top: 8px; }
+  .kbju {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px;
+    font-family: 'Helvetica Neue', Arial, sans-serif; text-align: center;
+  }
+  .kbju div { background: rgba(200,192,184,.22); border-radius: 12px; padding: 10px 4px; }
+  .kbju b { display: block; font-size: 1.1rem; font-weight: 500; color: #5a5048; }
+  .kbju span { font-size: .6rem; letter-spacing: 1.5px; text-transform: uppercase; color: #a89e93; }
+  .kbju-note { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: .62rem; color: #b5aba0; margin-top: 8px; text-align: center; }
+  .modal-close {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,.9); font-size: 1.3rem; cursor: pointer; color: #5a5048;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+
+  .footer { text-align: center; padding: 10px 0 30px; }
+  .footer a {
+    font-family: 'Helvetica Neue', Arial, sans-serif; font-size: .6rem;
+    letter-spacing: 3px; text-transform: uppercase; color: #cfc7be; text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 20px 14px; }
+    .logo { font-size: 2.8rem; letter-spacing: 8px; padding-left: 8px; }
+    .menu-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .menu-item { padding: 12px 12px 12px; }
+    .menu-item img, .menu-item .no-img { height: 120px; }
+    .menu-item h3 { font-size: 1rem; }
+    .menu-item .desc { display: none; }
+  }
+  @media (max-width: 380px) { .menu-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="logo">TALK</div>
+    <div class="logo-sub">· coffee place ·</div>
+  </header>
+
+  <nav class="categories" id="categories" aria-label="Категории"></nav>
+  <main id="grid" class="menu-grid"><div class="state-msg">Загрузка меню…</div></main>
+
+  <footer class="footer"><a href="admin.html" rel="nofollow">вход для персонала</a></footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script>
+(function () {
+  // Валюта, которая добавляется к цене, если в цене только цифры. Поставьте '' чтобы не добавлять.
+  const CURRENCY = '₽';
+
+  const grid = document.getElementById('grid');
+  const catBox = document.getElementById('categories');
+  const modal = document.getElementById('modal');
+  const modalCard = document.getElementById('modalCard');
+
+  let items = [];
+  let current = 'Все';
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const fmtPrice = p => {
+    const s = String(p ?? '').trim();
+    return /^\d+([.,]\d+)?$/.test(s) && CURRENCY ? `${s} ${CURRENCY}` : s;
+  };
+  const num = v => (v === null || v === undefined || v === '' || isNaN(v)) ? null : Number(v);
+  const hasKbju = k => k && ['kcal', 'protein', 'fat', 'carbs'].some(f => num(k[f]) !== null);
+  const show = v => num(v) === null ? '—' : String(num(v)).replace('.', ',');
+
+  async function load() {
+    try {
+      const r = await fetch('menu.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      items = Array.isArray(data) ? data : (data.items || []);
+      render();
+    } catch (e) {
+      grid.innerHTML = '<div class="state-msg">Не удалось загрузить меню.<br>Попробуйте обновить страницу.</div>';
+      console.error(e);
+    }
+  }
+
+  function render() {
+    const cats = ['Все', ...new Set(items.map(i => i.category).filter(Boolean))];
+    if (!cats.includes(current)) current = 'Все';
+    catBox.innerHTML = cats.map(c =>
+      `<button class="category-tag ${c === current ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+
+    const list = current === 'Все' ? items : items.filter(i => i.category === current);
+    if (!list.length) { grid.innerHTML = '<div class="state-msg">Меню пока пусто</div>'; return; }
+
+    grid.innerHTML = list.map(it => {
+      const k = it.kbju;
+      return `
+      <button class="menu-item" data-id="${esc(it.id)}">
+        ${it.image
+          ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy" />`
+          : `<div class="no-img">нет фото</div>`}
+        <h3>${esc(it.name)}</h3>
+        <div class="price">${esc(fmtPrice(it.price))}</div>
+        ${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ''}
+        ${hasKbju(k) ? `<div class="kbju-line">${show(k.kcal)} ккал · Б ${show(k.protein)} · Ж ${show(k.fat)} · У ${show(k.carbs)}</div>` : ''}
+        ${it.category ? `<span class="category-badge">${esc(it.category)}</span>` : ''}
+      </button>`;
+    }).join('');
+  }
+
+  function openModal(id) {
+    const it = items.find(i => String(i.id) === String(id));
+    if (!it) return;
+    const k = it.kbju;
+    modalCard.innerHTML = `
+      <button class="modal-close" aria-label="Закрыть">×</button>
+      ${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" />` : ''}
+      <div class="modal-body">
+        <h2>${esc(it.name)}</h2>
+        <div class="price">${esc(fmtPrice(it.price))}</div>
+        ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}
+        ${it.portion ? `<div class="portion">Порция: ${esc(it.portion)}</div>` : ''}
+        ${hasKbju(k) ? `
+          <div class="kbju">
+            <div><b>${show(k.kcal)}</b><span>ккал</span></div>
+            <div><b>${show(k.protein)}</b><span>белки</span></div>
+            <div><b>${show(k.fat)}</b><span>жиры</span></div>
+            <div><b>${show(k.carbs)}</b><span>углев.</span></div>
+          </div>
+          <div class="kbju-note">на порцию</div>` : ''}
+      </div>`;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+  catBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]');
+    if (b) { current = b.dataset.cat; render(); }
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-id]');
+    if (b) openModal(b.dataset.id);
+  });
+  modal.addEventListener('click', e => {
+    if (e.target === modal || e.target.closest('.modal-close')) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  load();
+})();
+</script>
+</body>
+</html>

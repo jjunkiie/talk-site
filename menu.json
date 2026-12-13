@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": 1797004246864,
+      "name": "Курица песто",
+      "price": "490",
+      "category": "Фокачча",
+      "desc": "Куриная грудка, салат песто и вяленые томаты с томатным соусом",
+      "image": "images/1797004246864.jpg",
+      "portion": "",
+      "kbju": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbs": null
+      }
+    },
+    {
+      "id": 1797004672650,
+      "name": "Романо с говядиной",
+      "price": "540",
+      "category": "Фокачча",
+      "desc": "Романо с говядиной, томатным соусом и чеддером",
+      "image": "images/1797004672650.jpg",
+      "portion": "",
+      "kbju": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbs": null
+      }
+    },
+    {
+      "id": 1797005341401,
+      "name": "Томленая говядина BBQ",
+      "price": "570",
+      "category": "Фокачча",
+      "desc": "Томленая говядина, соус BBQ, коул- соул, соус горчичный",
+      "image": "images/1797005341401.jpg",
+      "portion": "",
+      "kbju": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbs": null
+      }
+    },
+    {
+      "id": 1797005420986,
+      "name": "Шницель",
+      "price": "560",
+      "category": "Фокачча",
+      "desc": "Куриный шницель, листья романо, маринованный огурец, соус цезарь",
+      "image": "images/1797005420986.jpg",
+      "portion": "",
+      "kbju": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbs": null
+      }
+    }
+  ]
+}
