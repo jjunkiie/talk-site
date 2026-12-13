@@ -59,6 +59,21 @@
         "fat": null,
         "carbs": null
       }
+    },
+    {
+      "id": 1797176500750,
+      "name": "кола",
+      "price": "332",
+      "category": "напитки",
+      "portion": "",
+      "desc": "",
+      "kbju": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbs": null
+      },
+      "image": ""
     }
   ]
 }
