@@ -23,15 +23,18 @@
       "name": "Романо с говядиной",
       "price": "540",
       "category": "Фокачча",
-      "desc": "Романо с говядиной, томатным соусом и чеддером",
-      "image": "images/1797004672650.jpg",
       "portion": "",
+      "desc": "Романо с говядиной, томатным соусом и чеддером",
       "kbju": {
-        "kcal": null,
-        "protein": null,
-        "fat": null,
-        "carbs": null
-      }
+        "kcal": 224.6,
+        "protein": 11,
+        "fat": 11.9,
+        "carbs": 17.6
+      },
+      "images": [
+        "images/1797004672650.jpg"
+      ],
+      "image": "images/1797004672650.jpg"
     },
     {
       "id": 1797005341401,
