@@ -41,15 +41,18 @@
       "name": "Томленая говядина BBQ",
       "price": "570",
       "category": "Фокачча",
-      "desc": "Томленая говядина, соус BBQ, коул- соул, соус горчичный",
-      "image": "images/1797005341401.jpg",
       "portion": "",
+      "desc": "Томленая говядина, соус BBQ, коул- соул, соус горчичный",
       "kbju": {
-        "kcal": null,
-        "protein": null,
-        "fat": null,
-        "carbs": null
-      }
+        "kcal": 230.7,
+        "protein": 12,
+        "fat": 9.9,
+        "carbs": 20.9
+      },
+      "images": [
+        "images/1797005341401.jpg"
+      ],
+      "image": "images/1797005341401.jpg"
     },
     {
       "id": 1797005420986,
